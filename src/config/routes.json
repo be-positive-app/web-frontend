@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for per-route metadata. Consumed at runtime by src/config/routeMeta.ts (pages call usePageMeta) and at build time by scripts/prerender.mjs, which writes one static HTML file per route and regenerates sitemap.xml. A route may set \"output\" to control the file it is written to (the 404 view needs 404.html, not 404/index.html). Keep the policy paths in sync with src/lib/policyPages.ts. Language editions set \"lang\" and \"alternateOf\" (the English path they translate); the prerender gives them <html lang>, hreflang links to every edition, and drops the English-only FAQPage structured data.",
+  "$comment": "Single source of truth for per-route metadata. Consumed at runtime by src/config/routeMeta.ts (pages call usePageMeta) and at build time by scripts/prerender.mjs, which writes one static HTML file per route and regenerates sitemap.xml. A route may set \"output\" to control the file it is written to (the 404 view needs 404.html, not 404/index.html). Keep the policy paths in sync with src/lib/policyPages.ts. Language editions set \"lang\" and \"alternateOf\" (the English path they translate); the prerender gives them <html lang>, hreflang links to every edition, and drops the English-only FAQPage structured data. A route with \"tool\" (the i18n prefix: week, smart, pomo) is a free tool page: the prerender writes its how-to and FAQ text from src/i18n into the static HTML and replaces the JSON-LD with WebApplication, FAQPage and BreadcrumbList nodes in the page's language.",
   "routes": [
     {
       "path": "/",
@@ -361,8 +361,9 @@
     },
     {
       "path": "/tools/weekly-planner",
-      "title": "Free weekly planner (printable PDF)",
-      "description": "Free online weekly planner: add tasks to each day, tick them off and download a printable A4 week as a PDF. No sign-up, saved in your browser.",
+      "title": "Free weekly planner online — printable PDF",
+      "description": "Free online weekly planner: plan each day, tick tasks off and download a printable A4 weekly planner PDF. No sign-up, your week is saved in your browser.",
+      "tool": "week",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -370,8 +371,9 @@
       "path": "/az/tools/weekly-planner",
       "lang": "az",
       "alternateOf": "/tools/weekly-planner",
-      "title": "Pulsuz həftəlik planlayıcı (çap üçün PDF)",
-      "description": "Pulsuz onlayn həftəlik planlayıcı: hər günə tapşırıq əlavə et, bitəndə işarələ və həftəni çap üçün A4 PDF kimi yüklə. Qeydiyyatsız, brauzerdə saxlanılır.",
+      "title": "Həftəlik planlayıcı onlayn — pulsuz, çap üçün PDF",
+      "description": "Pulsuz onlayn həftəlik planlayıcı: hər günə tapşırıq yaz, bitəndə işarələ və həftəlik planı çap üçün A4 PDF kimi yüklə. Qeydiyyatsız, brauzerdə saxlanılır.",
+      "tool": "week",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -379,8 +381,9 @@
       "path": "/ru/tools/weekly-planner",
       "lang": "ru",
       "alternateOf": "/tools/weekly-planner",
-      "title": "Бесплатный недельный планер (PDF для печати)",
-      "description": "Бесплатный онлайн-планер на неделю: добавляйте задачи по дням, отмечайте сделанное и скачайте неделю в PDF A4 для печати. Без регистрации, сохраняется в браузере.",
+      "title": "Планер на неделю онлайн — бесплатно, PDF для печати",
+      "description": "Бесплатный планер на неделю онлайн: задачи по дням, отметки о выполнении и PDF A4 для печати. Без регистрации, план сохраняется в браузере.",
+      "tool": "week",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -388,15 +391,17 @@
       "path": "/tr/tools/weekly-planner",
       "lang": "tr",
       "alternateOf": "/tools/weekly-planner",
-      "title": "Ücretsiz haftalık planlayıcı (yazdırılabilir PDF)",
-      "description": "Ücretsiz online haftalık planlayıcı: her güne görev ekle, bitince işaretle ve haftanı yazdırılabilir A4 PDF olarak indir. Kayıt yok, tarayıcında saklanır.",
+      "title": "Haftalık planlayıcı — ücretsiz, yazdırılabilir PDF",
+      "description": "Ücretsiz online haftalık planlayıcı: her güne görev ekle, bitince işaretle ve haftalık planını yazdırılabilir A4 PDF olarak indir. Kayıt yok, tarayıcında saklanır.",
+      "tool": "week",
       "changefreq": "monthly",
       "priority": "0.6"
     },
     {
       "path": "/tools/smart-goal",
-      "title": "SMART goal builder with examples (free)",
-      "description": "Write a SMART goal in two minutes: answer five questions, get a clear goal sentence and a score out of 5. SMART goal examples, copy or download as a PDF. Free, no sign-up.",
+      "title": "SMART goal builder & examples (free template)",
+      "description": "Write a SMART goal in 2 minutes: answer five questions, get a clear goal sentence and a score out of 5. SMART goal examples, copy or PDF. Free, no sign-up.",
+      "tool": "smart",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -404,8 +409,9 @@
       "path": "/az/tools/smart-goal",
       "lang": "az",
       "alternateOf": "/tools/smart-goal",
-      "title": "SMART məqsəd qurucusu və nümunələr (pulsuz)",
-      "description": "İki dəqiqəyə SMART məqsəd yaz: beş suala cavab ver, aydın məqsəd cümləsi və 5 ballıq qiymət al. SMART məqsəd nümunəsi, kopyala və ya PDF yüklə. Pulsuz, qeydiyyatsız.",
+      "title": "SMART hədəf nümunəsi və məqsəd qurucusu (pulsuz)",
+      "description": "İki dəqiqəyə SMART hədəf yaz: beş suala cavab ver, aydın məqsəd cümləsi və 5 ballıq qiymət al. SMART hədəf nümunələri, kopyala və ya PDF yüklə. Pulsuz.",
+      "tool": "smart",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -413,8 +419,9 @@
       "path": "/ru/tools/smart-goal",
       "lang": "ru",
       "alternateOf": "/tools/smart-goal",
-      "title": "Конструктор SMART-целей с примерами (бесплатно)",
-      "description": "Сформулируйте SMART-цель за две минуты: ответьте на пять вопросов и получите чёткую формулировку и оценку от 0 до 5. Примеры SMART-целей, копирование и PDF. Бесплатно, без регистрации.",
+      "title": "SMART-цель: конструктор и примеры (бесплатно)",
+      "description": "Сформулируйте SMART-цель за 2 минуты: пять вопросов — и готовая формулировка с оценкой до 5 баллов. Примеры SMART-целей, копирование и PDF. Без регистрации.",
+      "tool": "smart",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -422,15 +429,17 @@
       "path": "/tr/tools/smart-goal",
       "lang": "tr",
       "alternateOf": "/tools/smart-goal",
-      "title": "Örneklerle SMART hedef oluşturucu (ücretsiz)",
-      "description": "İki dakikada SMART hedef yaz: beş soruyu yanıtla, net bir hedef cümlesi ve 5 üzerinden puan al. SMART hedef örnekleri, kopyala ya da PDF indir. Ücretsiz, kayıt yok.",
+      "title": "SMART hedef örnekleri ve hedef oluşturucu (ücretsiz)",
+      "description": "İki dakikada SMART hedef yaz: beş soruyu yanıtla, net bir hedef cümlesi ve 5 üzerinden puan al. SMART hedef örnekleri, kopyala ya da PDF indir. Kayıt yok.",
+      "tool": "smart",
       "changefreq": "monthly",
       "priority": "0.6"
     },
     {
       "path": "/tools/pomodoro",
-      "title": "Pomodoro timer online — 25/5 focus timer (free)",
-      "description": "Free online Pomodoro timer: 25 minutes of focus, 5-minute breaks and a long break after four sessions. Sound at the end, editable lengths, today's sessions counted. No sign-up.",
+      "title": "Pomodoro timer online — free 25/5 focus timer",
+      "description": "Free online Pomodoro timer: 25 minutes of focus, 5-minute breaks and a long break after four sessions. Sound alert, custom lengths, sessions counted. No sign-up.",
+      "tool": "pomo",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -438,8 +447,9 @@
       "path": "/az/tools/pomodoro",
       "lang": "az",
       "alternateOf": "/tools/pomodoro",
-      "title": "Onlayn pomodoro taymer — 25/5 fokus taymeri (pulsuz)",
-      "description": "Pulsuz onlayn pomodoro taymer: 25 dəqiqə fokus, 5 dəqiqə fasilə və dörd seansdan sonra uzun fasilə. Sonda səs siqnalı, dəyişən müddətlər, bu günün seansları. Qeydiyyatsız.",
+      "title": "Pomodoro taymer onlayn — pulsuz 25/5 fokus taymeri",
+      "description": "Pulsuz onlayn pomodoro taymer: 25 dəqiqə fokus, 5 dəqiqə fasilə, dörd seansdan sonra uzun fasilə. Səs siqnalı, öz müddətlərin, bu günün seansları. Qeydiyyatsız.",
+      "tool": "pomo",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -447,8 +457,9 @@
       "path": "/ru/tools/pomodoro",
       "lang": "ru",
       "alternateOf": "/tools/pomodoro",
-      "title": "Помодоро-таймер онлайн — 25/5 (бесплатно)",
-      "description": "Бесплатный помодоро-таймер онлайн: 25 минут фокуса, перерывы по 5 минут и длинный перерыв после четырёх сессий. Звук в конце, своя длительность, счётчик сессий за день. Без регистрации.",
+      "title": "Помодоро таймер онлайн — бесплатно, 25/5",
+      "description": "Бесплатный помодоро-таймер онлайн: 25 минут фокуса, 5 минут перерыва, длинный перерыв после четырёх сессий. Звук, своя длительность, счётчик за день.",
+      "tool": "pomo",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -456,8 +467,9 @@
       "path": "/tr/tools/pomodoro",
       "lang": "tr",
       "alternateOf": "/tools/pomodoro",
-      "title": "Online Pomodoro zamanlayıcı — 25/5 odak (ücretsiz)",
-      "description": "Ücretsiz online Pomodoro zamanlayıcı: 25 dakika odak, 5 dakikalık molalar ve dört seanstan sonra uzun mola. Sonunda sesli uyarı, ayarlanabilir süreler, bugünkü seanslar. Kayıt yok.",
+      "title": "Pomodoro zamanlayıcı online — ücretsiz 25/5 sayaç",
+      "description": "Ücretsiz online Pomodoro sayacı: 25 dakika odak, 5 dakika mola, dört seanstan sonra uzun mola. Sesli uyarı, ayarlanabilir süreler, bugünkü seanslar. Kayıt yok.",
+      "tool": "pomo",
       "changefreq": "monthly",
       "priority": "0.6"
     }

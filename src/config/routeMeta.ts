@@ -21,6 +21,8 @@ export type RouteMeta = {
   alternateOf?: string
   /** Blog article slug: prerender writes its text into the page so crawlers read it without JavaScript. */
   article?: string
+  /** Free tool page (its i18n prefix): prerender writes the tool's text and JSON-LD into the page. */
+  tool?: string
 }
 
 export const ROUTES: readonly RouteMeta[] = routes.routes

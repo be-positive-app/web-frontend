@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
 import { TEAMS_APP_URL } from '../config/teamsPricing'
+import { OtherTools } from '../components/ToolParts'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useT } from '../i18n'
 import { localizedPath, useLocalRouteMeta } from '../i18n/paths'
@@ -48,6 +49,7 @@ export function BlogPost() {
             </Link>
           </div>
         </div>
+        <OtherTools title="tools.free" />
       </div>
     </article>
   )

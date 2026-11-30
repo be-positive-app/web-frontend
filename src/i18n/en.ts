@@ -545,6 +545,9 @@ export const en = {
   'footer.smartTool': "SMART goal builder",
   'footer.pomoTool': "Pomodoro timer",
   'tools.more': "More free tools",
+  'tools.free': "Free planning tools",
+  'tools.teams': "Planning for a team? See Be Positive for Business",
+  'tools.crumbs': "Breadcrumb",
   'week.h1': "Weekly planner",
   'week.lead': "Plan your week day by day: add tasks, tick them off and watch the week fill up. Download it as an A4 PDF to print.",
   'week.prev': "Previous week",
@@ -571,6 +574,8 @@ export const en = {
   'week.faq2a': "Download the PDF: an A4 page with the seven days of the chosen week, your tasks with tick boxes and empty lines to fill in by hand.",
   'week.faq3q': "Which day does the week start on?",
   'week.faq3a': "On Monday. Use the arrows to plan the next week ahead or to look back at the last one.",
+  'week.faq4q': "Can I use it on my phone?",
+  'week.faq4a': "Yes. The planner works in any browser on a phone, tablet or computer. The plan stays on the device where you made it; for a week that syncs between devices and reminds you every morning, use the Be Positive app.",
   'smart.h1': "SMART goal builder",
   'smart.lead': "Answer five short questions and get a clear goal sentence. The score out of 5 shows what is still missing.",
   'smart.sName': "Specific",
@@ -617,6 +622,8 @@ export const en = {
   'smart.faq2a': "Yes. The same five questions fit a sales target, a project deadline or a team goal: for example, “by June 30, sign 12 new clients — 3 a month, with two demo calls a day, to hit the yearly plan”.",
   'smart.faq3q': "Is my goal saved?",
   'smart.faq3a': "Only in your browser on this device, so you can come back and refine it. Nothing is sent anywhere.",
+  'smart.faq4q': "How many goals should I set at once?",
+  'smart.faq4a': "One to three. Every goal needs time every week, and with more than three usually none of them gets done. Finish or drop one before you add the next.",
   'pomo.h1': "Pomodoro timer",
   'pomo.lead': "25 minutes of focus, 5 minutes of rest and a longer break after every four sessions. Start the timer and get to work: it rings at the end.",
   'pomo.focus': "Focus",
@@ -645,6 +652,8 @@ export const en = {
   'pomo.faq2a': "Yes. You can switch tabs: the time left shows in the tab title and a sound plays at the end. Just keep the tab open and the sound on.",
   'pomo.faq3q': "Are my sessions saved?",
   'pomo.faq3a': "Today's count is kept in your browser on this device and starts again from zero the next day. Nothing is sent anywhere.",
+  'pomo.faq4q': "What should I do during the break?",
+  'pomo.faq4a': "Step away from the screen: stand up, stretch, drink water or look out of the window. Skip the messages and the news feed: for your brain that is still work, and the next session starts tired.",
 } as const
 
 export type Key = keyof typeof en
