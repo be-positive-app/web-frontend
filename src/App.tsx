@@ -30,6 +30,11 @@ const ResetPassword = lazy(() =>
 const HabitCalendar = lazy(() =>
   import('./pages/HabitCalendar').then((m) => ({ default: m.HabitCalendar })),
 )
+const WeeklyPlanner = lazy(() =>
+  import('./pages/WeeklyPlanner').then((m) => ({ default: m.WeeklyPlanner })),
+)
+const SmartGoal = lazy(() => import('./pages/SmartGoal').then((m) => ({ default: m.SmartGoal })))
+const Pomodoro = lazy(() => import('./pages/Pomodoro').then((m) => ({ default: m.Pomodoro })))
 const Partner = lazy(() => import('./pages/Partner').then((m) => ({ default: m.Partner })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
@@ -89,6 +94,11 @@ export default function App() {
             {(['az', 'ru', 'tr'] as const).map((l) => (
               <Route key={`${l}-habit`} path={`/${l}/tools/habit-calendar`} element={<HabitCalendar />} />
             ))}
+            {(['', '/az', '/ru', '/tr'] as const).map((p) => [
+              <Route key={`${p}-week`} path={`${p}/tools/weekly-planner`} element={<WeeklyPlanner />} />,
+              <Route key={`${p}-smart`} path={`${p}/tools/smart-goal`} element={<SmartGoal />} />,
+              <Route key={`${p}-pomo`} path={`${p}/tools/pomodoro`} element={<Pomodoro />} />,
+            ])}
             <Route path="/support" element={<Support />} />
             <Route path="/security" element={<Security />} />
             <Route path="/help" element={<Help />} />

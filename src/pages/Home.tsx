@@ -1,8 +1,15 @@
-import { ArrowRight, Building2, Check, Smartphone } from 'lucide-react'
+import { ArrowRight, Building2, CalendarDays, Check, Smartphone, Target, Timer } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { useT } from '../i18n'
+import { useT, type Key } from '../i18n'
 import { localizedPath, useLocalRouteMeta } from '../i18n/paths'
+
+/** The free tools next to the habit tracker card. */
+const MORE_TOOLS: { path: string; key: Key; Icon: typeof Timer }[] = [
+  { path: '/tools/weekly-planner', key: 'week.h1', Icon: CalendarDays },
+  { path: '/tools/smart-goal', key: 'smart.h1', Icon: Target },
+  { path: '/tools/pomodoro', key: 'pomo.h1', Icon: Timer },
+]
 
 /**
  * The front door. Two products share the domain, so the home page does one
@@ -59,6 +66,22 @@ export function Home() {
               </span>
               <ArrowRight className="h-5 w-5 shrink-0 text-[#3a50d9]" aria-hidden="true" />
             </Link>
+            <ul aria-label={t('tools.more')} className="mt-3 grid gap-3 sm:grid-cols-3">
+              {MORE_TOOLS.map(({ path, key, Icon }) => (
+                <li key={path}>
+                  <Link
+                    to={localizedPath(lang, path)}
+                    className="flex h-full items-center gap-3 rounded-2xl border-[1.5px] border-[#e3e8fb] bg-white p-3 text-brandNavy shadow-soft transition hover:border-[#c9d2f5] focus-ring sm:flex-col sm:items-start sm:gap-2"
+                  >
+                    <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f4f6fe] text-[#3a50d9]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm font-extrabold leading-snug">{t(key)}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#3a50d9] sm:hidden" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

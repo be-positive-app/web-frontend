@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Check, Download, Printer, Share2 } from 'lucide-react'
 import { StoreButtons } from '../components/StoreButtons'
+import { OtherTools } from '../components/ToolParts'
 import { SITE_META } from '../config/siteMeta'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useT, type Key } from '../i18n'
 import { useLocalRouteMeta } from '../i18n/paths'
 import { track } from '../lib/analytics'
+import { longDate } from '../lib/toolDates'
 
 const CAMPAIGN = 'habit_calendar'
 const STORE_KEY = 'bp_habit_calendar'
@@ -19,19 +21,6 @@ const googlePlay = `${SITE_META.googlePlayUrl}&referrer=${encodeURIComponent(
 )}`
 
 type Saved = { habit: string; start: string; done: number[] }
-
-// Spelled out here: some browsers have no Azerbaijani month names and print "M10".
-const MONTHS: Record<string, string[]> = {
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-  az: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
-  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
-  tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
-}
-
-function longDate(d: Date, lang: string) {
-  const m = (MONTHS[lang] ?? MONTHS.en)[d.getMonth()]
-  return lang === 'en' ? `${m} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${m} ${d.getFullYear()}`
-}
 
 function today() {
   const d = new Date()
@@ -261,6 +250,7 @@ export function HabitCalendar() {
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </article>
+      <OtherTools current="/tools/habit-calendar" />
     </div>
   )
 }

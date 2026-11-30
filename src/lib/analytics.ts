@@ -219,6 +219,8 @@ export type EventName =
   | 'sign_in_click'
   | 'tool_download'
   | 'tool_share'
+  /** Someone used a free tool (params: tool, action), e.g. added a task, copied a goal, finished a focus session. */
+  | 'tool_use'
 
 const CHATGPT: Partial<Record<EventName, ChatGptEvent>> = {
   generate_lead: 'lead_created',

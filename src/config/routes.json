@@ -358,6 +358,108 @@
       "description": "Ücretsiz 30 günlük alışkanlık takvimi: alışkanlığını yaz, her gün bir kutu işaretle, yazdırılabilir A4 PDF indir. Kayıt yok, tarayıcında çalışır.",
       "changefreq": "monthly",
       "priority": "0.6"
+    },
+    {
+      "path": "/tools/weekly-planner",
+      "title": "Free weekly planner (printable PDF)",
+      "description": "Free online weekly planner: add tasks to each day, tick them off and download a printable A4 week as a PDF. No sign-up, saved in your browser.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/az/tools/weekly-planner",
+      "lang": "az",
+      "alternateOf": "/tools/weekly-planner",
+      "title": "Pulsuz həftəlik planlayıcı (çap üçün PDF)",
+      "description": "Pulsuz onlayn həftəlik planlayıcı: hər günə tapşırıq əlavə et, bitəndə işarələ və həftəni çap üçün A4 PDF kimi yüklə. Qeydiyyatsız, brauzerdə saxlanılır.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/ru/tools/weekly-planner",
+      "lang": "ru",
+      "alternateOf": "/tools/weekly-planner",
+      "title": "Бесплатный недельный планер (PDF для печати)",
+      "description": "Бесплатный онлайн-планер на неделю: добавляйте задачи по дням, отмечайте сделанное и скачайте неделю в PDF A4 для печати. Без регистрации, сохраняется в браузере.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/tr/tools/weekly-planner",
+      "lang": "tr",
+      "alternateOf": "/tools/weekly-planner",
+      "title": "Ücretsiz haftalık planlayıcı (yazdırılabilir PDF)",
+      "description": "Ücretsiz online haftalık planlayıcı: her güne görev ekle, bitince işaretle ve haftanı yazdırılabilir A4 PDF olarak indir. Kayıt yok, tarayıcında saklanır.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/tools/smart-goal",
+      "title": "SMART goal builder with examples (free)",
+      "description": "Write a SMART goal in two minutes: answer five questions, get a clear goal sentence and a score out of 5. SMART goal examples, copy or download as a PDF. Free, no sign-up.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/az/tools/smart-goal",
+      "lang": "az",
+      "alternateOf": "/tools/smart-goal",
+      "title": "SMART məqsəd qurucusu və nümunələr (pulsuz)",
+      "description": "İki dəqiqəyə SMART məqsəd yaz: beş suala cavab ver, aydın məqsəd cümləsi və 5 ballıq qiymət al. SMART məqsəd nümunəsi, kopyala və ya PDF yüklə. Pulsuz, qeydiyyatsız.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/ru/tools/smart-goal",
+      "lang": "ru",
+      "alternateOf": "/tools/smart-goal",
+      "title": "Конструктор SMART-целей с примерами (бесплатно)",
+      "description": "Сформулируйте SMART-цель за две минуты: ответьте на пять вопросов и получите чёткую формулировку и оценку от 0 до 5. Примеры SMART-целей, копирование и PDF. Бесплатно, без регистрации.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/tr/tools/smart-goal",
+      "lang": "tr",
+      "alternateOf": "/tools/smart-goal",
+      "title": "Örneklerle SMART hedef oluşturucu (ücretsiz)",
+      "description": "İki dakikada SMART hedef yaz: beş soruyu yanıtla, net bir hedef cümlesi ve 5 üzerinden puan al. SMART hedef örnekleri, kopyala ya da PDF indir. Ücretsiz, kayıt yok.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/tools/pomodoro",
+      "title": "Pomodoro timer online — 25/5 focus timer (free)",
+      "description": "Free online Pomodoro timer: 25 minutes of focus, 5-minute breaks and a long break after four sessions. Sound at the end, editable lengths, today's sessions counted. No sign-up.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/az/tools/pomodoro",
+      "lang": "az",
+      "alternateOf": "/tools/pomodoro",
+      "title": "Onlayn pomodoro taymer — 25/5 fokus taymeri (pulsuz)",
+      "description": "Pulsuz onlayn pomodoro taymer: 25 dəqiqə fokus, 5 dəqiqə fasilə və dörd seansdan sonra uzun fasilə. Sonda səs siqnalı, dəyişən müddətlər, bu günün seansları. Qeydiyyatsız.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/ru/tools/pomodoro",
+      "lang": "ru",
+      "alternateOf": "/tools/pomodoro",
+      "title": "Помодоро-таймер онлайн — 25/5 (бесплатно)",
+      "description": "Бесплатный помодоро-таймер онлайн: 25 минут фокуса, перерывы по 5 минут и длинный перерыв после четырёх сессий. Звук в конце, своя длительность, счётчик сессий за день. Без регистрации.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/tr/tools/pomodoro",
+      "lang": "tr",
+      "alternateOf": "/tools/pomodoro",
+      "title": "Online Pomodoro zamanlayıcı — 25/5 odak (ücretsiz)",
+      "description": "Ücretsiz online Pomodoro zamanlayıcı: 25 dakika odak, 5 dakikalık molalar ve dört seanstan sonra uzun mola. Sonunda sesli uyarı, ayarlanabilir süreler, bugünkü seanslar. Kayıt yok.",
+      "changefreq": "monthly",
+      "priority": "0.6"
     }
   ]
 }
