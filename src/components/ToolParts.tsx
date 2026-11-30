@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StoreButtons } from './StoreButtons'
 import { SITE_META } from '../config/siteMeta'
@@ -14,9 +14,25 @@ import { appLanding, googlePlayFor } from '../lib/toolLinks'
 type Prefix = 'week' | 'smart' | 'pomo'
 
 export function ToolIntro({ prefix }: { prefix: Prefix }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   return (
     <div className="max-w-3xl">
+      {/* Mirrors the BreadcrumbList that scripts/prerender.mjs writes into the page's JSON-LD. */}
+      <nav aria-label={t('tools.crumbs')} className="mb-4 print:hidden">
+        <ol className="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-500">
+          <li>
+            <Link to={localizedPath(lang, '/')} className="rounded hover:text-brandBlue hover:underline focus-ring">
+              {t('nav.home')}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="h-3.5 w-3.5" />
+          </li>
+          <li aria-current="page" className="text-brandNavy">
+            {t(`${prefix}.h1` as Key)}
+          </li>
+        </ol>
+      </nav>
       <span className="inline-flex rounded-full bg-brandYellow px-3 py-1 text-xs font-extrabold text-brandNavy">
         {t('habit.badge')}
       </span>
@@ -28,7 +44,10 @@ export function ToolIntro({ prefix }: { prefix: Prefix }) {
   )
 }
 
-/** "How to use" and three questions, below the tool. */
+/** How many faqNq/faqNa pairs each tool has; scripts/prerender.mjs reads the same keys for the FAQPage JSON-LD. */
+const TOOL_FAQ_COUNT = 4
+
+/** "How to use" and the questions, below the tool. */
 export function ToolGuide({ prefix }: { prefix: Prefix }) {
   const { t } = useT()
   const k = (s: string) => t(`${prefix}.${s}` as Key)
@@ -38,7 +57,7 @@ export function ToolGuide({ prefix }: { prefix: Prefix }) {
       <p>{k('howP1')}</p>
       <p>{k('howP2')}</p>
       <h2 className="pt-4 text-2xl font-extrabold text-brandNavy">{t('habit.faqH')}</h2>
-      {[1, 2, 3].map((n) => (
+      {Array.from({ length: TOOL_FAQ_COUNT }, (_, i) => i + 1).map((n) => (
         <div key={n} className="space-y-2">
           <h3 className="text-lg font-extrabold text-brandNavy">{k(`faq${n}q`)}</h3>
           <p>{k(`faq${n}a`)}</p>
@@ -50,7 +69,7 @@ export function ToolGuide({ prefix }: { prefix: Prefix }) {
 
 /** The yellow band with the store buttons, tagged with the tool's campaign. */
 export function ToolCta({ prefix, campaign }: { prefix: Prefix; campaign: string }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   return (
     <div className="mt-10 print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-brandYellow p-6 sm:p-8">
@@ -67,6 +86,13 @@ export function ToolCta({ prefix, campaign }: { prefix: Prefix; campaign: string
         {t('habit.more')}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
+      <Link
+        to={localizedPath(lang, '/teams')}
+        className="mt-3 flex w-fit items-center gap-2 text-[15px] font-bold text-slate-600 hover:text-brandBlue hover:underline focus-ring"
+      >
+        {t('tools.teams')}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
     </div>
   )
 }
@@ -78,12 +104,15 @@ const TOOLS: { path: string; key: Key }[] = [
   { path: '/tools/pomodoro', key: 'pomo.h1' },
 ]
 
-/** Links to the other free tools, so a visitor who came for one finds the rest. */
-export function OtherTools({ current }: { current: string }) {
+/**
+ * Links to the other free tools, so a visitor who came for one finds the rest.
+ * Without `current` it lists all four (used under blog articles).
+ */
+export function OtherTools({ current, title = 'tools.more' }: { current?: string; title?: Key }) {
   const { t, lang } = useT()
   return (
-    <nav aria-label={t('tools.more')} className="mt-12 print:hidden">
-      <h2 className="text-lg font-extrabold text-brandNavy">{t('tools.more')}</h2>
+    <nav aria-label={t(title)} className="mt-12 print:hidden">
+      <h2 className="text-lg font-extrabold text-brandNavy">{t(title)}</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {TOOLS.filter((x) => x.path !== current).map((x) => (
           <li key={x.path}>
