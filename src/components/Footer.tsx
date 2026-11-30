@@ -117,6 +117,9 @@ export function Footer() {
                       {t('footer.contact')}
                     </a>
                     <Link to={localizedPath(lang, '/tools/habit-calendar')} className="rounded-xl px-3 py-2 text-sm font-semibold text-white/90 transition hover:text-white focus-ring focus-visible:ring-offset-[#4660f2]">{t('footer.habitTool')}</Link>
+                    <Link to={localizedPath(lang, '/tools/weekly-planner')} className="rounded-xl px-3 py-2 text-sm font-semibold text-white/90 transition hover:text-white focus-ring focus-visible:ring-offset-[#4660f2]">{t('footer.weekTool')}</Link>
+                    <Link to={localizedPath(lang, '/tools/smart-goal')} className="rounded-xl px-3 py-2 text-sm font-semibold text-white/90 transition hover:text-white focus-ring focus-visible:ring-offset-[#4660f2]">{t('footer.smartTool')}</Link>
+                    <Link to={localizedPath(lang, '/tools/pomodoro')} className="rounded-xl px-3 py-2 text-sm font-semibold text-white/90 transition hover:text-white focus-ring focus-visible:ring-offset-[#4660f2]">{t('footer.pomoTool')}</Link>
                     <Link to={localizedPath(lang, '/teams')} className="rounded-xl px-3 py-2 text-sm font-semibold text-brandYellow transition hover:text-white focus-ring focus-visible:ring-offset-[#4660f2]">{t('footer.companies')}</Link>
                   </>
                 )}
@@ -180,7 +183,7 @@ export function Footer() {
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
             <a
-              href="https://kobia.gov.az"
+              href="https://smb.gov.az/"
               target="_blank"
               rel="noopener noreferrer"
               title={t('footer.kobia')}

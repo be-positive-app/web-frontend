@@ -2,6 +2,9 @@
  * The printable 30-day habit sheet, drawn on a canvas in the visitor's
  * browser and wrapped in a one-page A4 PDF. Nothing is sent anywhere.
  *
+ * The helpers here (header, QR band, A4 PDF wrapper) are shared by the other
+ * printable tools in src/lib/toolPdf.ts.
+ *
  * The sheet is a picture inside the PDF: the canvas uses the page's own
  * Manrope font, so Azerbaijani, Russian and Turkish letters come out right
  * without embedding a font in the PDF.
@@ -22,15 +25,15 @@ export type SheetText = {
 }
 
 // A4 at 150 dpi: sharp enough to print, small enough to share.
-const W = 1240
-const H = 1754
-const NAVY = '#060d24'
-const BLUE = '#4660f2'
-const YELLOW = '#fff45c'
-const MUTED = '#5b6478'
-const LINE = '#d7ddf6'
+export const W = 1240
+export const H = 1754
+export const NAVY = '#060d24'
+export const BLUE = '#4660f2'
+export const YELLOW = '#fff45c'
+export const MUTED = '#5b6478'
+export const LINE = '#d7ddf6'
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath()
   ctx.moveTo(x + r, y)
   ctx.arcTo(x + w, y, x + w, y + h, r)
@@ -41,7 +44,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** Shrinks the font until the text fits the width. */
-function fitText(ctx: CanvasRenderingContext2D, text: string, weight: number, size: number, max: number) {
+export function fitText(ctx: CanvasRenderingContext2D, text: string, weight: number, size: number, max: number) {
   let s = size
   ctx.font = `${weight} ${s}px Manrope, sans-serif`
   while (s > 20 && ctx.measureText(text).width > max) {
@@ -50,7 +53,8 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, weight: number, si
   }
 }
 
-export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanvasElement {
+/** A blank white A4 canvas, ready to draw on. */
+export function a4Canvas(): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas')
   c.width = W
   c.height = H
@@ -58,17 +62,21 @@ export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanv
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, W, H)
   ctx.textBaseline = 'top'
+  return [c, ctx]
+}
 
+/** Kicker, big title, a grey line under it and the b+ tile on the right: the top of every sheet. */
+export function drawHeader(ctx: CanvasRenderingContext2D, kicker: string, title: string, sub: string) {
   const pad = 88
   ctx.fillStyle = BLUE
   ctx.font = '800 24px Manrope, sans-serif'
-  ctx.fillText(text.kicker.toUpperCase(), pad, pad)
+  ctx.fillText(kicker.toUpperCase(), pad, pad)
   ctx.fillStyle = NAVY
-  fitText(ctx, text.habit, 800, 76, W - pad * 2 - 140)
-  ctx.fillText(text.habit, pad, pad + 44)
+  fitText(ctx, title, 800, 76, W - pad * 2 - 140)
+  ctx.fillText(title, pad, pad + 44)
   ctx.fillStyle = MUTED
   ctx.font = '600 26px Manrope, sans-serif'
-  ctx.fillText(text.dates, pad, pad + 140)
+  ctx.fillText(sub, pad, pad + 140)
 
   roundRect(ctx, W - pad - 104, pad, 104, 104, 28)
   ctx.fillStyle = BLUE
@@ -78,6 +86,13 @@ export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanv
   ctx.textAlign = 'center'
   ctx.fillText('b+', W - pad - 52, pad + 28)
   ctx.textAlign = 'left'
+}
+
+export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanvasElement {
+  const [c, ctx] = a4Canvas()
+
+  const pad = 88
+  drawHeader(ctx, text.kicker, text.habit, text.dates)
 
   // 6 x 5 grid of days.
   const top = pad + 220
@@ -125,7 +140,15 @@ export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanv
     }
   })
 
-  // Footer band with a QR code to the app.
+  drawAppBand(ctx, text, qrUrl)
+  return c
+}
+
+export type BandText = { ctaTitle: string; ctaBody: string; url: string }
+
+/** The navy band at the foot of every printed sheet: a QR code to the app and a line on why. */
+export function drawAppBand(ctx: CanvasRenderingContext2D, text: BandText, qrUrl: string) {
+  const pad = 88
   const bandH = 230
   const bandY = H - pad - bandH
   roundRect(ctx, pad, bandY, W - pad * 2, bandH, 32)
@@ -158,10 +181,10 @@ export function drawSheet(text: SheetText, start: Date, qrUrl: string): HTMLCanv
   ctx.fillStyle = YELLOW
   ctx.font = '800 24px Manrope, sans-serif'
   ctx.fillText(text.url, tx, bandY + 172)
-  return c
 }
 
-function wrap(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, max: number, lh: number, lines: number) {
+/** Draws `s` word-wrapped to `max` px, at most `lines` lines; returns how many lines it used. */
+export function wrap(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, max: number, lh: number, lines: number): number {
   const words = s.split(' ')
   let line = ''
   let n = 0
@@ -170,10 +193,11 @@ function wrap(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, ma
     if (ctx.measureText(next).width > max && line) {
       ctx.fillText(line, x, y + n * lh)
       line = w
-      if (++n >= lines) return
+      if (++n >= lines) return n
     } else line = next
   }
   if (line) ctx.fillText(line, x, y + n * lh)
+  return line ? n + 1 : n
 }
 
 /** A one-page A4 PDF whose page is the given JPEG, as a Blob. */
@@ -219,12 +243,21 @@ export function jpegToPdf(jpeg: Uint8Array, w: number, h: number): Blob {
   return new Blob(parts as BlobPart[], { type: 'application/pdf' })
 }
 
-export async function sheetPdf(text: SheetText, start: Date, qrUrl: string): Promise<Blob> {
+/** Waits for the page font so the canvas draws in Manrope, not a fallback. */
+export async function fontsReady() {
   await document.fonts?.load('800 40px Manrope').catch(() => undefined)
-  const canvas = drawSheet(text, start, qrUrl)
+}
+
+/** A one-page A4 PDF of an A4 canvas (W x H). */
+export function canvasToPdf(canvas: HTMLCanvasElement): Blob {
   const dataUrl = canvas.toDataURL('image/jpeg', 0.92)
   const bin = atob(dataUrl.split(',')[1])
   const bytes = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-  return jpegToPdf(bytes, W, H)
+  return jpegToPdf(bytes, canvas.width, canvas.height)
+}
+
+export async function sheetPdf(text: SheetText, start: Date, qrUrl: string): Promise<Blob> {
+  await fontsReady()
+  return canvasToPdf(drawSheet(text, start, qrUrl))
 }
