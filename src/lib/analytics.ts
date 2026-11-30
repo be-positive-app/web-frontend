@@ -1,24 +1,30 @@
 import { apiV1Url } from './apiBase'
 
 /**
- * Google Analytics 4 and Meta Pixel, loaded only after the visitor accepts
+ * Google Analytics 4, Meta Pixel and the ChatGPT Ads Measurement Pixel, loaded only after the visitor accepts
  * cookies and only when their IDs are set (VITE_GA4_ID, VITE_META_PIXEL_ID
  * in Vercel). Without IDs nothing loads and the consent banner stays hidden.
  *
- * ChatGPT Ads: a visitor who came from a ChatGPT ad (?oppref=… on the link)
- * has their actions reported through our server, which holds the API key.
- * Also only after they accept cookies.
+ * ChatGPT Ads: the Measurement Pixel (oaiq) measures each action in the
+ * browser; a visitor who came from a ChatGPT ad (?oppref=… on the link) also
+ * has it reported through our server (Conversions API, key on the server),
+ * with the same event_id so ChatGPT counts it once. Also only after they
+ * accept cookies. ?oaiq_debug=1 logs every event to the console.
  */
 const GA4_ID = (import.meta.env.VITE_GA4_ID as string | undefined)?.trim() || ''
 const PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || ''
+/** ChatGPT Ads pixel (public, from Ads Manager → Conversions); the same one the server reports to. */
+const OAIQ_ID = (import.meta.env.VITE_OPENAI_PIXEL_ID as string | undefined)?.trim() || 'FjhR7cQWV7sYBRxxpgTEed'
+const OAIQ_DEBUG_KEY = 'bp.oaiq_debug'
 const CONSENT_KEY = 'bp.consent'
 const OPPREF_KEY = 'bp.oppref'
 /** ChatGPT's click id is kept this long, like its attribution window. */
 const OPPREF_DAYS = 30
 
-export const analyticsConfigured = Boolean(GA4_ID || PIXEL_ID)
+export const analyticsConfigured = Boolean(GA4_ID || PIXEL_ID || OAIQ_ID)
 
 type Gtag = (...args: unknown[]) => void
+type Oaiq = ((...args: unknown[]) => void) & { q?: unknown[][] }
 type Fbq = ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown; callMethod?: (...a: unknown[]) => void }
 declare global {
   interface Window {
@@ -26,6 +32,7 @@ declare global {
     gtag?: Gtag
     fbq?: Fbq
     _fbq?: Fbq
+    oaiq?: Oaiq
   }
 }
 
@@ -77,6 +84,43 @@ function load() {
     fbq('init', PIXEL_ID)
     fbq('track', 'PageView')
   }
+  if (OAIQ_ID) loadOaiq()
+  shareOppref()
+}
+
+function oaiqDebug(): boolean {
+  try {
+    if (new URLSearchParams(location.search).get('oaiq_debug') === '1') sessionStorage.setItem(OAIQ_DEBUG_KEY, '1')
+    return sessionStorage.getItem(OAIQ_DEBUG_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+/** ChatGPT Ads' own snippet (docs: Install the Measurement Pixel); calls queue until oaiq.min.js arrives. */
+function loadOaiq() {
+  if (window.oaiq) return
+  const q = ((...args: unknown[]) => {
+    q.q!.push(args)
+  }) as Oaiq
+  q.q = []
+  window.oaiq = q
+  addScript('https://bzrcdn.openai.com/sdk/oaiq.min.js')
+  // Loaded only after the visitor said yes, so consent is granted here.
+  q('consent', true)
+  q('init', { pixelId: OAIQ_ID, debug: oaiqDebug() })
+}
+
+/** The panel (web.bepositive.cc) reads this to credit a sign-up to the ChatGPT ad; only after consent. */
+function shareOppref() {
+  const ref = oppref()
+  if (!ref) return
+  try {
+    const domain = location.hostname.endsWith('bepositive.cc') ? '; Domain=.bepositive.cc' : ''
+    document.cookie = `bp_oppref=${encodeURIComponent(ref)}; Path=/; Max-Age=${OPPREF_DAYS * 86400}; SameSite=Lax; Secure${domain}`
+  } catch {
+    /* cookies blocked */
+  }
 }
 
 /** Keeps ChatGPT's click id from the landing URL for later actions on the site. */
@@ -103,18 +147,38 @@ function oppref(): string | null {
 
 type ChatGptEvent = 'page_viewed' | 'lead_created' | 'app_store_click' | 'google_play_click' | 'start_trial_click' | 'tool_download'
 
-/** Reports a ChatGPT-ad visitor's action; our server adds the key and sends it to ChatGPT Ads. */
+/** Standard ChatGPT Ads events with their data shape; the rest are custom events. */
+function oaiqData(type: ChatGptEvent): Record<string, unknown> {
+  if (type === 'page_viewed')
+    return { type: 'contents', contents: [{ id: location.pathname.slice(0, 200) || '/', content_type: 'page' }] }
+  if (type === 'lead_created') return { type: 'customer_action' }
+  return { type: 'custom' }
+}
+
+/**
+ * One action on the site, for ChatGPT Ads: measured by the pixel in the
+ * browser, and for a visitor from a ChatGPT ad also sent through our server
+ * (which holds the key). Both use the same event_id, so it counts once.
+ */
 function chatgpt(type: ChatGptEvent) {
-  const ref = oppref()
-  if (!ref || readConsent() !== 'granted') return
+  if (readConsent() !== 'granted') return
   const id = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : null
   if (!id) return
+  const data = oaiqData(type)
+  const custom = data.type === 'custom'
+  const options = custom ? { event_id: id, custom_event_name: type } : { event_id: id }
+  window.oaiq?.('measure', custom ? 'custom' : type, data, options)
+  if (oaiqDebug()) console.info('[ChatGPT Ads] measure', custom ? `custom:${type}` : type, data, options)
+  const ref = oppref()
+  if (!ref) return
   fetch(apiV1Url('/public/chatgpt-ads/events'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id, type, oppref: ref, url: location.href.split('#')[0].slice(0, 500) }),
     keepalive: true,
-  }).catch(() => undefined)
+  })
+    .then((r) => oaiqDebug() && console.info('[ChatGPT Ads] server', type, r.status))
+    .catch(() => undefined)
 }
 
 export function setConsent(c: 'granted' | 'denied') {
