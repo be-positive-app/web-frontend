@@ -183,7 +183,7 @@ export function Footer() {
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
             <a
-              href="https://kobia.gov.az"
+              href="https://smb.gov.az/"
               target="_blank"
               rel="noopener noreferrer"
               title={t('footer.kobia')}
