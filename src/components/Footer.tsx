@@ -193,6 +193,23 @@ export function Footer() {
               </span>
             </a>
             <div ref={milliNet} className="overflow-hidden rounded-xl shadow-md" />
+            {/* airdrop.az listing badge, as airdrop.az gives it (no nofollow, so the listing counts). */}
+            <a
+              href="https://airdrop.az/perks/startap-1a0c08925757f8be4a16c1d380f6fefecfecdf9b5ac432c230f4088832ad54ef"
+              target="_blank"
+              rel="noopener"
+              className="rounded-xl shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+            >
+              <img
+                src="https://airdrop.az/badges/airdrop-light-small.png"
+                width={192}
+                height={52}
+                alt="Featured on airdrop.az"
+                loading="lazy"
+                decoding="async"
+                className="block h-[52px] w-[192px] rounded-xl"
+              />
+            </a>
           </div>
         </div>
       </div>
