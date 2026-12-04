@@ -212,6 +212,120 @@
       "priority": "0.7"
     },
     {
+      "path": "/blog/kpi-bonus-system",
+      "title": "A fair KPI and bonus system for a small company, in five steps",
+      "description": "How to set up KPIs and bonus rules employees understand: a few indicators per role, rules written in advance, and numbers people see all month.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "kpi-bonus-system"
+    },
+    {
+      "path": "/az/blog/kpi-bonus-system",
+      "lang": "az",
+      "alternateOf": "/blog/kpi-bonus-system",
+      "title": "Kiçik şirkət üçün ədalətli KPI və bonus sistemi: beş addım",
+      "description": "İşçilərin başa düşdüyü KPI və bonus sistemi: vəzifəyə görə bir neçə göstərici, əvvəlcədən yazılmış qayda və ay boyu görünən işçi performansı.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "kpi-bonus-system"
+    },
+    {
+      "path": "/ru/blog/kpi-bonus-system",
+      "lang": "ru",
+      "alternateOf": "/blog/kpi-bonus-system",
+      "title": "Справедливая система KPI и премий для небольшой компании: пять шагов",
+      "description": "Как настроить KPI и премии, понятные сотрудникам: несколько показателей на должность, правило заранее и цифры, видимые весь месяц.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "kpi-bonus-system"
+    },
+    {
+      "path": "/tr/blog/kpi-bonus-system",
+      "lang": "tr",
+      "alternateOf": "/blog/kpi-bonus-system",
+      "title": "Küçük bir şirket için adil KPI ve prim sistemi: beş adım",
+      "description": "Çalışanların anladığı KPI ve prim kuralları nasıl kurulur: pozisyon başına birkaç gösterge, önceden yazılmış kural ve ay boyu görünen rakamlar.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "kpi-bonus-system"
+    },
+    {
+      "path": "/blog/leave-tracking",
+      "title": "Tracking leave without Excel and chats: five simple rules",
+      "description": "Written leave requests, balances employees can see, one shared calendar and cover for open tasks. How a small company tracks leave without HR.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "leave-tracking"
+    },
+    {
+      "path": "/az/blog/leave-tracking",
+      "lang": "az",
+      "alternateOf": "/blog/leave-tracking",
+      "title": "Excel və çatsız məzuniyyət uçotu: beş sadə qayda",
+      "description": "Yazılı icazə sorğusu, işçinin gördüyü balans, ümumi təqvim və açıq tapşırıqların ötürülməsi. Kiçik şirkətdə HR-sız məzuniyyət uçotu.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "leave-tracking"
+    },
+    {
+      "path": "/ru/blog/leave-tracking",
+      "lang": "ru",
+      "alternateOf": "/blog/leave-tracking",
+      "title": "Учёт отпусков без Excel и чатов: пять простых правил",
+      "description": "Письменные заявки на отпуск, остатки дней, видимые сотрудникам, общий календарь и замещение. Учёт отпусков в небольшой компании без отдела кадров.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "leave-tracking"
+    },
+    {
+      "path": "/tr/blog/leave-tracking",
+      "lang": "tr",
+      "alternateOf": "/blog/leave-tracking",
+      "title": "Excel ve sohbet grupları olmadan izin takibi: beş basit kural",
+      "description": "Yazılı izin talepleri, çalışanın gördüğü bakiye, ortak takvim ve açık görevlerin devri. Küçük bir şirkette İK olmadan izin takibi.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "leave-tracking"
+    },
+    {
+      "path": "/blog/delegate-tasks-team",
+      "title": "How to delegate tasks so they actually get done in a team of 10 to 50",
+      "description": "Six rules for delegating in a growing team: describe the result, one owner per task, check the load, proof of done, early warnings and templates.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "delegate-tasks-team"
+    },
+    {
+      "path": "/az/blog/delegate-tasks-team",
+      "lang": "az",
+      "alternateOf": "/blog/delegate-tasks-team",
+      "title": "10-50 nəfərlik komandada tapşırığı necə vermək ki, həqiqətən icra olunsun",
+      "description": "Böyüyən komandada tapşırıq idarəetməsi üçün altı qayda: nəticəni deyin, bir sahib, yükü görün, foto sübut, erkən xəbərdarlıq və şablonlar.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "delegate-tasks-team"
+    },
+    {
+      "path": "/ru/blog/delegate-tasks-team",
+      "lang": "ru",
+      "alternateOf": "/blog/delegate-tasks-team",
+      "title": "Как поручать задачи, чтобы их выполняли, в команде из 10–50 человек",
+      "description": "Шесть правил делегирования в растущей команде: результат вместо процесса, один ответственный, загрузка, фотоотчёт, ранние сигналы и шаблоны.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "delegate-tasks-team"
+    },
+    {
+      "path": "/tr/blog/delegate-tasks-team",
+      "lang": "tr",
+      "alternateOf": "/blog/delegate-tasks-team",
+      "title": "10-50 kişilik ekipte görevleri gerçekten yapılacak şekilde nasıl verirsiniz",
+      "description": "Büyüyen ekipte görev vermenin altı kuralı: sonucu anlatın, tek sahip, iş yüküne bakın, fotoğraflı kanıt, erken uyarı ve şablonlar.",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "article": "delegate-tasks-team"
+    },
+    {
       "path": "/blog/stop-chasing-tasks",
       "title": "How to stop chasing tasks: five habits for owners",
       "description": "Why owners end up chasing their team, and five habits that stop it: one owner per task, tasks on the phone, an \"I'm blocked\" button, escalation and sign-off.",

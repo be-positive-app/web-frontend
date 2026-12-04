@@ -1,6 +1,57 @@
 {
-  "$comment": "Blog articles. Body text lives in <slug>/<lang>.md (plain markdown: ## headings, paragraphs, - lists, **bold**). Adding an entry here and its four files publishes it in every language, with meta, hreflang and a sitemap entry.",
+  "$comment": "Blog articles. Body text lives in <slug>/<lang>.md (plain markdown: ## headings, paragraphs, - lists, **bold**). Adding an entry here, its four files and its routes in src/config/routes.json publishes it in every language, with meta, hreflang and a sitemap entry.",
   "posts": [
+    {
+      "slug": "kpi-bonus-system",
+      "date": "2026-12-04",
+      "minutes": 5,
+      "title": {
+        "en": "A fair KPI and bonus system for a small company, in five steps",
+        "az": "Kiçik şirkət üçün ədalətli KPI və bonus sistemi: beş addım",
+        "ru": "Справедливая система KPI и премий для небольшой компании: пять шагов",
+        "tr": "Küçük bir şirket için adil KPI ve prim sistemi: beş adım"
+      },
+      "description": {
+        "en": "How to set up KPIs and bonus rules employees understand: a few indicators per role, rules written in advance, and numbers people see all month.",
+        "az": "İşçilərin başa düşdüyü KPI və bonus sistemi: vəzifəyə görə bir neçə göstərici, əvvəlcədən yazılmış qayda və ay boyu görünən işçi performansı.",
+        "ru": "Как настроить KPI и премии, понятные сотрудникам: несколько показателей на должность, правило заранее и цифры, видимые весь месяц.",
+        "tr": "Çalışanların anladığı KPI ve prim kuralları nasıl kurulur: pozisyon başına birkaç gösterge, önceden yazılmış kural ve ay boyu görünen rakamlar."
+      }
+    },
+    {
+      "slug": "leave-tracking",
+      "date": "2026-12-04",
+      "minutes": 5,
+      "title": {
+        "en": "Tracking leave without Excel and chats: five simple rules",
+        "az": "Excel və çatsız məzuniyyət uçotu: beş sadə qayda",
+        "ru": "Учёт отпусков без Excel и чатов: пять простых правил",
+        "tr": "Excel ve sohbet grupları olmadan izin takibi: beş basit kural"
+      },
+      "description": {
+        "en": "Written leave requests, balances employees can see, one shared calendar and cover for open tasks. How a small company tracks leave without HR.",
+        "az": "Yazılı icazə sorğusu, işçinin gördüyü balans, ümumi təqvim və açıq tapşırıqların ötürülməsi. Kiçik şirkətdə HR-sız məzuniyyət uçotu.",
+        "ru": "Письменные заявки на отпуск, остатки дней, видимые сотрудникам, общий календарь и замещение. Учёт отпусков в небольшой компании без отдела кадров.",
+        "tr": "Yazılı izin talepleri, çalışanın gördüğü bakiye, ortak takvim ve açık görevlerin devri. Küçük bir şirkette İK olmadan izin takibi."
+      }
+    },
+    {
+      "slug": "delegate-tasks-team",
+      "date": "2026-12-04",
+      "minutes": 5,
+      "title": {
+        "en": "How to delegate tasks so they actually get done in a team of 10 to 50",
+        "az": "10-50 nəfərlik komandada tapşırığı necə vermək ki, həqiqətən icra olunsun",
+        "ru": "Как поручать задачи, чтобы их выполняли, в команде из 10–50 человек",
+        "tr": "10-50 kişilik ekipte görevleri gerçekten yapılacak şekilde nasıl verirsiniz"
+      },
+      "description": {
+        "en": "Six rules for delegating in a growing team: describe the result, one owner per task, check the load, proof of done, early warnings and templates.",
+        "az": "Böyüyən komandada tapşırıq idarəetməsi üçün altı qayda: nəticəni deyin, bir sahib, yükü görün, foto sübut, erkən xəbərdarlıq və şablonlar.",
+        "ru": "Шесть правил делегирования в растущей команде: результат вместо процесса, один ответственный, загрузка, фотоотчёт, ранние сигналы и шаблоны.",
+        "tr": "Büyüyen ekipte görev vermenin altı kuralı: sonucu anlatın, tek sahip, iş yüküne bakın, fotoğraflı kanıt, erken uyarı ve şablonlar."
+      }
+    },
     {
       "slug": "stop-chasing-tasks",
       "date": "2026-10-23",
