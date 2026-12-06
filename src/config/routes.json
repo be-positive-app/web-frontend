@@ -125,6 +125,14 @@
       "priority": "0.6"
     },
     {
+      "path": "/startup",
+      "lang": "az",
+      "title": "Startup çağırışı — Be Positive",
+      "description": "Be Positive Biznes-i komandanla 30 gün pulsuz işlət. Ən aktiv 3 startup Ələmdar Manafov ilə pulsuz 1:1 marketinq strategiyası qazanır, digər finalçılar 20% endirim.",
+      "changefreq": "weekly",
+      "priority": "0.5"
+    },
+    {
       "path": "/privacy",
       "title": "Privacy Policy",
       "description": "Privacy Policy for Be Positive Life Planner.",
