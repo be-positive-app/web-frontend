@@ -1,0 +1,248 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { Check, Copy, Gift as GiftIcon, Loader2 } from 'lucide-react'
+import qrcode from 'qrcode-generator'
+import { apiV1Url } from '../lib/apiBase'
+import { usePageMeta } from '../hooks/usePageMeta'
+import { useT, type Lang } from '../i18n'
+import { SITE_META } from '../config/siteMeta'
+
+type Preview = { code: string; durationDays: number; available: boolean }
+
+const TEXT: Record<Lang, {
+  title: (d: number) => string
+  lead: string
+  code: string
+  copy: string
+  copied: string
+  step1: string
+  step2: string
+  open: string
+  openHint: string
+  manual: string
+  scan: string
+  goneTitle: string
+  missingTitle: string
+  goneText: string
+}> = {
+  en: {
+    title: (d) => `${d} days of Premium, free`,
+    lead: 'A gift from Be Positive: plan tasks, habits and your day, with every Premium feature.',
+    code: 'Your code',
+    copy: 'Copy',
+    copied: 'Copied',
+    step1: 'Download the app',
+    step2: 'Open the gift in the app',
+    open: 'Open in the app',
+    openHint: 'The code is filled in for you. No account yet? Sign up first, and the gift opens right after.',
+    manual: 'Or in the app: Profile → Gift coupon → paste the code.',
+    scan: 'On your phone? Scan this to open the page there.',
+    goneTitle: 'This gift code is no longer active',
+    missingTitle: 'Gift code not found',
+    goneText: 'You can still try Be Positive for free.',
+  },
+  az: {
+    title: (d) => `${d} gün Premium hədiyyə`,
+    lead: 'Be Positive-dən hədiyyə: tapşırıqları, vərdişləri və gününü planla, bütün Premium imkanları ilə.',
+    code: 'Kodun',
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
+    step1: 'Tətbiqi yüklə',
+    step2: 'Hədiyyəni tətbiqdə aç',
+    open: 'Tətbiqdə aç',
+    openHint: 'Kod avtomatik yazılır. Hələ hesabın yoxdursa, əvvəlcə qeydiyyatdan keç: hədiyyə dərhal sonra açılacaq.',
+    manual: 'Və ya tətbiqdə: Profil → Hədiyyə kuponu → kodu yapışdır.',
+    scan: 'Telefonla aç: bu kodu skan et.',
+    goneTitle: 'Bu hədiyyə kodu artıq aktiv deyil',
+    missingTitle: 'Hədiyyə kodu tapılmadı',
+    goneText: 'Be Positive-i yenə də pulsuz sınaya bilərsən.',
+  },
+  ru: {
+    title: (d) => `${d} дней Premium в подарок`,
+    lead: 'Подарок от Be Positive: планируйте задачи, привычки и день со всеми возможностями Premium.',
+    code: 'Ваш код',
+    copy: 'Копировать',
+    copied: 'Скопировано',
+    step1: 'Скачайте приложение',
+    step2: 'Откройте подарок в приложении',
+    open: 'Открыть в приложении',
+    openHint: 'Код подставится сам. Ещё нет аккаунта? Сначала зарегистрируйтесь, и подарок откроется сразу после этого.',
+    manual: 'Или в приложении: Профиль → Подарочный купон → вставьте код.',
+    scan: 'С телефона: отсканируйте код, чтобы открыть страницу там.',
+    goneTitle: 'Этот подарочный код больше не действует',
+    missingTitle: 'Подарочный код не найден',
+    goneText: 'Be Positive всё равно можно попробовать бесплатно.',
+  },
+  tr: {
+    title: (d) => `${d} gün Premium hediye`,
+    lead: "Be Positive'ten hediye: görevlerini, alışkanlıklarını ve gününü planla, tüm Premium özelliklerle.",
+    code: 'Kodun',
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
+    step1: 'Uygulamayı indir',
+    step2: 'Hediyeyi uygulamada aç',
+    open: 'Uygulamada aç',
+    openHint: 'Kod otomatik yazılır. Henüz hesabın yoksa önce kaydol: hediye hemen ardından açılır.',
+    manual: 'Ya da uygulamada: Profil → Hediye kuponu → kodu yapıştır.',
+    scan: 'Telefondan açmak için bu kodu tara.',
+    goneTitle: 'Bu hediye kodu artık aktif değil',
+    missingTitle: 'Hediye kodu bulunamadı',
+    goneText: "Be Positive'i yine de ücretsiz deneyebilirsin.",
+  },
+}
+
+type Platform = 'ios' | 'android' | 'desktop'
+function platform(): Platform {
+  if (typeof navigator === 'undefined') return 'desktop'
+  const ua = navigator.userAgent
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'
+  if (/Android/i.test(ua)) return 'android'
+  return 'desktop'
+}
+
+/**
+ * A gift code's share page (bepositive.cc/g/FREE90): the free Premium days,
+ * the code to copy, the store link, and "Open in the app", which opens the
+ * app's gift sheet with the code filled in (bepositive://gift?code=FREE90).
+ */
+export function Gift() {
+  const { lang } = useT()
+  const L = TEXT[lang] ?? TEXT.en
+  const { code: raw = '' } = useParams<{ code: string }>()
+  const [info, setInfo] = useState<Preview | null>(null)
+  const [missing, setMissing] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const counted = useRef(false)
+  const os = useMemo(() => platform(), [])
+  const code = info?.code ?? raw.trim().toUpperCase()
+
+  usePageMeta({ title: info ? L.title(info.durationDays) : 'Be Positive', path: `/g/${code}`, noindex: true })
+
+  useEffect(() => {
+    let live = true
+    fetch(apiV1Url(`/gift-codes/public/${encodeURIComponent(raw)}`), { headers: { Accept: 'application/json' } })
+      .then(async (res) => {
+        if (!live) return
+        if (!res.ok) return setMissing(true)
+        setInfo((await res.json()) as Preview)
+        if (!counted.current) {
+          counted.current = true
+          void fetch(apiV1Url(`/gift-codes/public/${encodeURIComponent(raw)}/visit`), { method: 'POST' }).catch(
+            () => undefined,
+          )
+        }
+      })
+      .catch(() => live && setMissing(true))
+    return () => {
+      live = false
+    }
+  }, [raw])
+
+  // On a computer: a QR of this page, to carry it to the phone.
+  const qrSrc = useMemo(() => {
+    if (os !== 'desktop' || typeof window === 'undefined') return null
+    const qr = qrcode(0, 'M')
+    qr.addData(window.location.href)
+    qr.make()
+    return qr.createDataURL(6, 2)
+  }, [os])
+
+  const copy = () => {
+    void navigator.clipboard?.writeText(code).then(
+      () => {
+        setCopied(true)
+        window.setTimeout(() => setCopied(false), 2000)
+      },
+      () => undefined,
+    )
+  }
+
+  const stores = [
+    { os: 'ios' as const, href: SITE_META.appStoreUrl, label: 'App Store' },
+    { os: 'android' as const, href: SITE_META.googlePlayUrl, label: 'Google Play' },
+  ].filter((s) => os === 'desktop' || s.os === os)
+
+  const storeButtons = (
+    <div className="flex flex-wrap justify-center gap-2">
+      {stores.map((s) => (
+        <a
+          key={s.os}
+          href={s.href}
+          onClick={copy}
+          rel="noopener"
+          className="inline-flex h-11 items-center rounded-xl bg-brandBlue px-5 font-semibold text-white transition hover:opacity-90 focus-ring"
+        >
+          {s.label}
+        </a>
+      ))}
+    </div>
+  )
+
+  return (
+    <section className="mx-auto w-full max-w-xl px-4 py-8 sm:py-12">
+      {!info && !missing ? (
+        <div className="grid place-items-center py-24 text-slate-500" aria-busy="true">
+          <Loader2 className="h-7 w-7 animate-spin" />
+        </div>
+      ) : missing || !info?.available ? (
+        <div className="rounded-3xl border border-slate-200 p-8 text-center">
+          <p className="text-xl font-bold text-brandNavy">{missing ? L.missingTitle : L.goneTitle}</p>
+          <p className="mt-2 text-slate-600">{L.goneText}</p>
+          <div className="mt-6">{storeButtons}</div>
+        </div>
+      ) : (
+        <div className="rounded-3xl border border-slate-200 p-6 text-center shadow-soft sm:p-8">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brandYellow text-brandNavy">
+            <GiftIcon className="h-7 w-7" />
+          </div>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-brandNavy">{L.title(info.durationDays)}</h1>
+          <p className="mx-auto mt-2 max-w-md text-slate-600">{L.lead}</p>
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-500">{L.code}</p>
+          <div className="mx-auto mt-1 flex max-w-xs items-center justify-between gap-2 rounded-xl border-2 border-dashed border-brandBlue px-4 py-2">
+            <span className="font-mono text-2xl font-bold tracking-widest text-brandNavy">{code}</span>
+            <button
+              type="button"
+              onClick={copy}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-brandBlue hover:bg-slate-50 focus-ring"
+            >
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {copied ? L.copied : L.copy}
+            </button>
+          </div>
+
+          <ol className="mt-8 space-y-6 text-left">
+            <li>
+              <p className="mb-2 font-bold text-brandNavy">1. {L.step1}</p>
+              {storeButtons}
+            </li>
+            <li>
+              <p className="mb-2 font-bold text-brandNavy">2. {L.step2}</p>
+              {os !== 'desktop' && (
+                <>
+                  <div className="flex justify-center">
+                    <a
+                      href={`bepositive://gift?code=${encodeURIComponent(code)}`}
+                      className="rounded-full bg-brandYellow px-8 py-3 text-lg font-bold text-brandNavy shadow-soft focus-ring"
+                    >
+                      {L.open}
+                    </a>
+                  </div>
+                  <p className="mt-2 text-center text-xs text-slate-500">{L.openHint}</p>
+                </>
+              )}
+              <p className="mt-2 text-center text-sm text-slate-600">{L.manual}</p>
+            </li>
+          </ol>
+
+          {qrSrc && (
+            <div className="mt-8 flex flex-col items-center gap-2 border-t border-slate-100 pt-6">
+              <img src={qrSrc} alt="" width={160} height={160} className="rounded-lg" />
+              <p className="text-sm text-slate-500">{L.scan}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -35,6 +35,7 @@ const WeeklyPlanner = lazy(() =>
 )
 const SmartGoal = lazy(() => import('./pages/SmartGoal').then((m) => ({ default: m.SmartGoal })))
 const Pomodoro = lazy(() => import('./pages/Pomodoro').then((m) => ({ default: m.Pomodoro })))
+const Gift = lazy(() => import('./pages/Gift').then((m) => ({ default: m.Gift })))
 const Partner = lazy(() => import('./pages/Partner').then((m) => ({ default: m.Partner })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
@@ -106,6 +107,7 @@ export default function App() {
             <Route path="/delete-account/verify/:token" element={<DeleteAccountVerify />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/partner/:token" element={<Partner />} />
+            <Route path="/g/:code" element={<Gift />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
