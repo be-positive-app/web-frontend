@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Check, Copy, Gift as GiftIcon, Loader2 } from 'lucide-react'
+import { Check, Copy, Gift as GiftIcon, Loader2, Users } from 'lucide-react'
 import qrcode from 'qrcode-generator'
 import { apiV1Url } from '../lib/apiBase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useT, type Lang } from '../i18n'
 import { SITE_META } from '../config/siteMeta'
 
-type Preview = { code: string; durationDays: number; available: boolean }
+type Preview = { code: string; durationDays: number; available: boolean; redeemed?: number | null }
 
 const TEXT: Record<Lang, {
   title: (d: number) => string
@@ -24,6 +24,7 @@ const TEXT: Record<Lang, {
   goneTitle: string
   missingTitle: string
   goneText: string
+  taken: (n: string) => string
 }> = {
   en: {
     title: (d) => `${d} days of Premium, free`,
@@ -40,6 +41,7 @@ const TEXT: Record<Lang, {
     goneTitle: 'This gift code is no longer active',
     missingTitle: 'Gift code not found',
     goneText: 'You can still try Be Positive for free.',
+    taken: (n) => `${n} people have already taken this gift`,
   },
   az: {
     title: (d) => `${d} gün Premium hədiyyə`,
@@ -56,6 +58,7 @@ const TEXT: Record<Lang, {
     goneTitle: 'Bu hədiyyə kodu artıq aktiv deyil',
     missingTitle: 'Hədiyyə kodu tapılmadı',
     goneText: 'Be Positive-i yenə də pulsuz sınaya bilərsən.',
+    taken: (n) => `${n} nəfər bu hədiyyəni artıq alıb`,
   },
   ru: {
     title: (d) => `${d} дней Premium в подарок`,
@@ -72,6 +75,7 @@ const TEXT: Record<Lang, {
     goneTitle: 'Этот подарочный код больше не действует',
     missingTitle: 'Подарочный код не найден',
     goneText: 'Be Positive всё равно можно попробовать бесплатно.',
+    taken: (n) => `Этот подарок уже получили: ${n}`,
   },
   tr: {
     title: (d) => `${d} gün Premium hediye`,
@@ -88,6 +92,7 @@ const TEXT: Record<Lang, {
     goneTitle: 'Bu hediye kodu artık aktif değil',
     missingTitle: 'Hediye kodu bulunamadı',
     goneText: "Be Positive'i yine de ücretsiz deneyebilirsin.",
+    taken: (n) => `${n} kişi bu hediyeyi zaten aldı`,
   },
 }
 
@@ -197,6 +202,12 @@ export function Gift() {
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-brandNavy">{L.title(info.durationDays)}</h1>
           <p className="mx-auto mt-2 max-w-md text-slate-600">{L.lead}</p>
+          {info.redeemed ? (
+            <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700">
+              <Users className="h-4 w-4" />
+              {L.taken(info.redeemed.toLocaleString(lang))}
+            </p>
+          ) : null}
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-500">{L.code}</p>
           <div className="mx-auto mt-1 flex max-w-xs items-center justify-between gap-2 rounded-xl border-2 border-dashed border-brandBlue px-4 py-2">
