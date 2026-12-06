@@ -8,7 +8,7 @@ const SIGNUP_URL = 'https://web.bepositive.cc/?ref=startup'
 const STEPS: { icon: LucideIcon; t: string; b: string }[] = [
   { icon: Rocket, t: 'Şirkət hesabı aç', b: 'Be Positive Biznes-də qeydiyyatdan keç, 30 gün pulsuz.' },
   { icon: Users, t: 'Komandanla işlə', b: 'Tapşırıqları paylaş, son tarixləri qoy, xatırlatmalar komandanı yolda saxlasın.' },
-  { icon: CheckCircle2, t: 'Şərti tamamla, müraciət aç', b: 'Şərt yerinə yetəndə tətbiqdə müsabiqə forması avtomatik açılır.' },
+  { icon: CheckCircle2, t: 'Nəticəni gözlə', b: '30 gün bitəndə komandaların aktivliyini yoxlayırıq, finalçılara e-poçtla yazırıq.' },
 ]
 
 const RULES: { icon: LucideIcon; n: string; l: string }[] = [
@@ -20,7 +20,7 @@ const RULES: { icon: LucideIcon; n: string; l: string }[] = [
 const FAQ: { q: string; a: string }[] = [
   { q: 'Ödəniş tələb olunurmu?', a: 'Xeyr. 30 gün tam pulsuzdur, bank kartı lazım deyil.' },
   { q: '"Aktiv gün" nə deməkdir?', a: 'Komandanızda həmin gün ən azı bir tapşırıq yaradılıb və ya tamamlanıbsa, o gün aktiv sayılır.' },
-  { q: 'Qalibləri necə seçirsiniz?', a: 'Finalçılar arasından komandanın aktivliyinə və müraciətdəki marketinq probleminə görə 3 startup seçilir.' },
+  { q: 'Qalibləri necə seçirsiniz?', a: 'Şərti yerinə yetirən komandalar finalçı olur. Onların arasından aktivliyə görə 3 startup seçilir və hamıya qeydiyyatdakı e-poçtla yazırıq.' },
   { q: 'Qoşulmaq üçün son tarix?', a: 'Qeydiyyat 31 dekabra qədər açıqdır. Qaliblər fevralın əvvəlində elan olunacaq.' },
 ]
 
