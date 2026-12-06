@@ -8,11 +8,11 @@ const SIGNUP_URL = 'https://web.bepositive.cc/?ref=startup'
 const STEPS: { icon: LucideIcon; t: string; b: string }[] = [
   { icon: Rocket, t: 'Şirkət hesabı aç', b: 'Be Positive Biznes-də qeydiyyatdan keç, 30 gün pulsuz.' },
   { icon: Users, t: 'Komandanla işlə', b: 'Tapşırıqları paylaş, son tarixləri qoy, xatırlatmalar komandanı yolda saxlasın.' },
-  { icon: CheckCircle2, t: 'Nəticəni gözlə', b: '30 gün bitəndə komandaların aktivliyini yoxlayırıq, finalçılara e-poçtla yazırıq.' },
+  { icon: CheckCircle2, t: 'Nəticəni gözlə', b: 'Komandan 7 gün aktiv olanda nəticəni yoxlayıb sənə e-poçtla yazırıq.' },
 ]
 
 const RULES: { icon: LucideIcon; n: string; l: string }[] = [
-  { icon: CalendarCheck, n: '14+', l: 'aktiv gün' },
+  { icon: CalendarCheck, n: '7+', l: 'aktiv gün' },
   { icon: Users, n: '3+', l: 'komanda üzvü' },
   { icon: ListChecks, n: '30+', l: 'tamamlanmış tapşırıq' },
 ]
