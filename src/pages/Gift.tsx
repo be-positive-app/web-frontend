@@ -1,13 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Check, Copy, Gift as GiftIcon, Loader2, Users } from 'lucide-react'
+import { AlarmClock, Check, Copy, Gift as GiftIcon, Loader2, Users } from 'lucide-react'
 import qrcode from 'qrcode-generator'
 import { apiV1Url } from '../lib/apiBase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useT, type Lang } from '../i18n'
 import { SITE_META } from '../config/siteMeta'
 
-type Preview = { code: string; durationDays: number; available: boolean; redeemed?: number | null }
+type Preview = {
+  code: string
+  durationDays: number
+  available: boolean
+  endsAt?: string
+  redeemed?: number | null
+}
 
 const TEXT: Record<Lang, {
   title: (d: number) => string
@@ -25,6 +31,9 @@ const TEXT: Record<Lang, {
   missingTitle: string
   goneText: string
   taken: (n: string) => string
+  until: (date: string) => string
+  leftDays: (d: number, h: number) => string
+  leftHours: (h: number, m: number) => string
 }> = {
   en: {
     title: (d) => `${d} days of Premium, free`,
@@ -42,6 +51,9 @@ const TEXT: Record<Lang, {
     missingTitle: 'Gift code not found',
     goneText: 'You can still try Be Positive for free.',
     taken: (n) => `${n} people have already taken this gift`,
+    until: (d) => `Ends ${d}`,
+    leftDays: (d, h) => `${d}d ${h}h left`,
+    leftHours: (h, m) => `${h}h ${m}m left`,
   },
   az: {
     title: (d) => `${d} gün Premium hədiyyə`,
@@ -59,6 +71,9 @@ const TEXT: Record<Lang, {
     missingTitle: 'Hədiyyə kodu tapılmadı',
     goneText: 'Be Positive-i yenə də pulsuz sınaya bilərsən.',
     taken: (n) => `${n} nəfər bu hədiyyəni artıq alıb`,
+    until: (d) => `Son gün: ${d}`,
+    leftDays: (d, h) => `${d} gün ${h} saat qaldı`,
+    leftHours: (h, m) => `${h} saat ${m} dəqiqə qaldı`,
   },
   ru: {
     title: (d) => `${d} дней Premium в подарок`,
@@ -76,6 +91,9 @@ const TEXT: Record<Lang, {
     missingTitle: 'Подарочный код не найден',
     goneText: 'Be Positive всё равно можно попробовать бесплатно.',
     taken: (n) => `Этот подарок уже получили: ${n}`,
+    until: (d) => `До ${d}`,
+    leftDays: (d, h) => `Осталось ${d} дн. ${h} ч`,
+    leftHours: (h, m) => `Осталось ${h} ч ${m} мин`,
   },
   tr: {
     title: (d) => `${d} gün Premium hediye`,
@@ -93,7 +111,23 @@ const TEXT: Record<Lang, {
     missingTitle: 'Hediye kodu bulunamadı',
     goneText: "Be Positive'i yine de ücretsiz deneyebilirsin.",
     taken: (n) => `${n} kişi bu hediyeyi zaten aldı`,
+    until: (d) => `Son gün: ${d}`,
+    leftDays: (d, h) => `${d} gün ${h} saat kaldı`,
+    leftHours: (h, m) => `${h} saat ${m} dakika kaldı`,
   },
+}
+
+const DAY_MS = 86_400_000
+
+// Some browsers have no Azerbaijani month names (they print "M12"), so spell them out.
+const MONTHS: Partial<Record<Lang, string[]>> = {
+  az: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
+  tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+}
+function dayMonth(t: number, lang: Lang) {
+  const d = new Date(t)
+  const names = MONTHS[lang]
+  return names ? `${d.getDate()} ${names[d.getMonth()]}` : d.toLocaleDateString(lang, { day: 'numeric', month: 'long' })
 }
 
 type Platform = 'ios' | 'android' | 'desktop'
@@ -152,6 +186,30 @@ export function Gift() {
     return qr.createDataURL(6, 2)
   }, [os])
 
+  // The deadline: shown when it is near (60 days), with a live countdown in the last 14.
+  const [now, setNow] = useState(() => Date.now())
+  const ends = info?.endsAt ? Date.parse(info.endsAt) : NaN
+  const msLeft = ends - now
+  const showDeadline = info?.available && msLeft > 0 && msLeft < 60 * DAY_MS
+  const countdown = showDeadline && msLeft < 14 * DAY_MS
+  useEffect(() => {
+    if (!countdown) return
+    const id = window.setInterval(() => setNow(Date.now()), 30_000)
+    return () => window.clearInterval(id)
+  }, [countdown])
+  const deadline = showDeadline
+    ? [
+        L.until(dayMonth(ends, lang)),
+        countdown
+          ? msLeft >= DAY_MS
+            ? L.leftDays(Math.floor(msLeft / DAY_MS), Math.floor((msLeft % DAY_MS) / 3_600_000))
+            : L.leftHours(Math.floor(msLeft / 3_600_000), Math.floor((msLeft % 3_600_000) / 60_000))
+          : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : null
+
   const copy = () => {
     void navigator.clipboard?.writeText(code).then(
       () => {
@@ -202,6 +260,12 @@ export function Gift() {
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-brandNavy">{L.title(info.durationDays)}</h1>
           <p className="mx-auto mt-2 max-w-md text-slate-600">{L.lead}</p>
+          {deadline ? (
+            <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-sm font-semibold text-amber-800">
+              <AlarmClock className="h-4 w-4" />
+              {deadline}
+            </p>
+          ) : null}
           {info.redeemed ? (
             <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700">
               <Users className="h-4 w-4" />
