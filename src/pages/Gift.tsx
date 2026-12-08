@@ -29,6 +29,8 @@ const TEXT: Record<Lang, {
   scan: string
   goneTitle: string
   missingTitle: string
+  failTitle: string
+  retry: string
   goneText: string
   taken: (n: string) => string
   until: (date: string) => string
@@ -49,6 +51,8 @@ const TEXT: Record<Lang, {
     scan: 'On your phone? Scan this to open the page there.',
     goneTitle: 'This gift code is no longer active',
     missingTitle: 'Gift code not found',
+    failTitle: 'Could not load this gift',
+    retry: 'Try again',
     goneText: 'You can still try Be Positive for free.',
     taken: (n) => `${n} people have already taken this gift`,
     until: (d) => `Ends ${d}`,
@@ -69,6 +73,8 @@ const TEXT: Record<Lang, {
     scan: 'Telefonla aç: bu kodu skan et.',
     goneTitle: 'Bu hədiyyə kodu artıq aktiv deyil',
     missingTitle: 'Hədiyyə kodu tapılmadı',
+    failTitle: 'Hədiyyəni yükləmək alınmadı',
+    retry: 'Yenidən cəhd et',
     goneText: 'Be Positive-i yenə də pulsuz sınaya bilərsən.',
     taken: (n) => `${n} nəfər bu hədiyyəni artıq alıb`,
     until: (d) => `Son gün: ${d}`,
@@ -89,6 +95,8 @@ const TEXT: Record<Lang, {
     scan: 'С телефона: отсканируйте код, чтобы открыть страницу там.',
     goneTitle: 'Этот подарочный код больше не действует',
     missingTitle: 'Подарочный код не найден',
+    failTitle: 'Не удалось загрузить подарок',
+    retry: 'Повторить',
     goneText: 'Be Positive всё равно можно попробовать бесплатно.',
     taken: (n) => `Этот подарок уже получили: ${n}`,
     until: (d) => `До ${d}`,
@@ -109,6 +117,8 @@ const TEXT: Record<Lang, {
     scan: 'Telefondan açmak için bu kodu tara.',
     goneTitle: 'Bu hediye kodu artık aktif değil',
     missingTitle: 'Hediye kodu bulunamadı',
+    failTitle: 'Hediye yüklenemedi',
+    retry: 'Tekrar dene',
     goneText: "Be Positive'i yine de ücretsiz deneyebilirsin.",
     taken: (n) => `${n} kişi bu hediyeyi zaten aldı`,
     until: (d) => `Son gün: ${d}`,
@@ -150,6 +160,9 @@ export function Gift() {
   const { code: raw = '' } = useParams<{ code: string }>()
   const [info, setInfo] = useState<Preview | null>(null)
   const [missing, setMissing] = useState(false)
+  // The lookup itself failed (offline, server down): not the same as a wrong code.
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [copied, setCopied] = useState(false)
   const counted = useRef(false)
   const os = useMemo(() => platform(), [])
@@ -162,7 +175,7 @@ export function Gift() {
     fetch(apiV1Url(`/gift-codes/public/${encodeURIComponent(raw)}`), { headers: { Accept: 'application/json' } })
       .then(async (res) => {
         if (!live) return
-        if (!res.ok) return setMissing(true)
+        if (!res.ok) return res.status === 404 ? setMissing(true) : setFailed(true)
         setInfo((await res.json()) as Preview)
         if (!counted.current) {
           counted.current = true
@@ -171,11 +184,11 @@ export function Gift() {
           )
         }
       })
-      .catch(() => live && setMissing(true))
+      .catch(() => live && setFailed(true))
     return () => {
       live = false
     }
-  }, [raw])
+  }, [raw, attempt])
 
   // On a computer: a QR of this page, to carry it to the phone.
   const qrSrc = useMemo(() => {
@@ -243,7 +256,21 @@ export function Gift() {
 
   return (
     <section className="mx-auto w-full max-w-xl px-4 py-8 sm:py-12">
-      {!info && !missing ? (
+      {failed && !info ? (
+        <div className="rounded-3xl border border-slate-200 p-8 text-center">
+          <p className="text-xl font-bold text-brandNavy">{L.failTitle}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setFailed(false)
+              setAttempt((n) => n + 1)
+            }}
+            className="mt-5 rounded-full bg-brandNavy px-6 py-3 text-sm font-semibold text-white"
+          >
+            {L.retry}
+          </button>
+        </div>
+      ) : !info && !missing ? (
         <div className="grid place-items-center py-24 text-slate-500" aria-busy="true">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
