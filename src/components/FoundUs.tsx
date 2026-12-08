@@ -2,6 +2,8 @@ import { Check, Loader2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { SITE_META } from '../config/siteMeta'
 import { useT } from '../i18n'
+import { apiV1Url } from '../lib/apiBase'
+import { getAttribution } from '../lib/attribution'
 
 /**
  * Where the answers go. With nothing configured the popup never opens rather
@@ -75,7 +77,7 @@ function rememberAsked() {
  * any, and they would then sit in an inbox nobody expected them to reach.
  */
 export function FoundUs() {
-  const { t } = useT()
+  const { t, lang } = useT()
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [open, setOpen] = useState(false)
   const [choice, setChoice] = useState<Source | null>(null)
@@ -102,29 +104,51 @@ export function FoundUs() {
 
   async function send(source: Source, detail?: string) {
     setState('sending')
-    try {
-      const response = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          // Without this Formspree answers with a redirect to its own
-          // thank-you page instead of the JSON this reads.
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          // Formspree reads a leading underscore as an instruction; this one
-          // becomes the subject line of the email it sends.
-          _subject: 'bepositive.cc — how did you find us?',
-          source,
-          detail: detail?.trim() || undefined,
-          page: window.location.pathname,
-        }),
-      })
-      if (!response.ok) throw new Error(String(response.status))
+    const typed = detail?.trim() || undefined
+    const page = window.location.pathname
+    const from = getAttribution()
+    // Our own server keeps the answers for the admin panel's statistics; the
+    // form service still mails each one. Either arriving counts as sent, so
+    // one of them being down does not cost the answer.
+    const ours = fetch(apiV1Url('/public/site-survey'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: source.toLowerCase(),
+        detail: typed,
+        page,
+        lang,
+        // Only the name of the site they came from and the campaign tag:
+        // neither says who the visitor is.
+        referrer: from?.referrer,
+        utmSource: from?.source,
+      }),
+    }).then((r) => r.ok, () => false)
+    const mail = ENDPOINT
+      ? fetch(ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            // Without this Formspree answers with a redirect to its own
+            // thank-you page instead of the JSON this reads.
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            // Formspree reads a leading underscore as an instruction; this one
+            // becomes the subject line of the email it sends.
+            _subject: 'bepositive.cc — how did you find us?',
+            source,
+            detail: typed,
+            page,
+          }),
+        }).then((r) => r.ok, () => false)
+      : Promise.resolve(false)
+    const [saved, mailed] = await Promise.all([ours, mail])
+    if (saved || mailed) {
       rememberAsked()
       setState('done')
       window.setTimeout(close, 1600)
-    } catch {
+    } else {
       // Say so rather than showing a tick for something that never arrived.
       setState('failed')
     }
