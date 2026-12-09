@@ -23,8 +23,6 @@ export const tr: Dict = {
   'footer.kobiaTop': 'KOBİA · 2026',
   'footer.kobiaMain': 'Startup sertifikası',
   'footer.nvidia': 'NVIDIA Inception programı üyesi',
-  'footer.nvidiaTop': 'NVIDIA Inception',
-  'footer.nvidiaMain': 'Program üyesi',
   'pricing.monthly': 'Aylık',
   'pricing.yearly': 'Yıllık',
   'pricing.save': '%{n} tasarruf',
