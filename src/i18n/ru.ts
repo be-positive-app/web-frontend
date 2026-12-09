@@ -22,7 +22,7 @@ export const ru: Dict = {
   'footer.voen': 'ИНН (VÖEN): {id}',
   'footer.kobia': 'Обладатель сертификата стартапа KOBİA',
   'footer.kobiaTop': 'KOBİA · 2026',
-  'footer.kobiaMain': 'Сертификат стартапа',
+  'footer.kobiaMain': 'Startup certificate',
   'footer.nvidia': 'Участник программы NVIDIA Inception',
 
   'pricing.monthly': 'Помесячно',
