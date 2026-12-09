@@ -15,7 +15,7 @@ import { TEAMS_APP_URL } from '../config/teamsPricing'
  * Once the footer is on screen the finished element is moved into its bottom row, so it shares
  * the footer's colour and sits to the right of the legal line instead of in a band of its own.
  */
-const BADGE_HEIGHT = 64
+const BADGE_HEIGHT = 40
 
 function useMilliNetInFooter() {
   const slot = useRef<HTMLDivElement>(null)
@@ -187,12 +187,12 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               title={t('footer.kobia')}
-              className="flex h-16 items-center gap-3 rounded-xl bg-white pl-2 pr-4 text-[#0f1a4d] shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+              className="flex h-10 items-center gap-2 rounded-lg bg-white pl-1.5 pr-3 text-[#0f1a4d] shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
             >
-              <img src="/kobia-logo.svg" alt="" width={48} height={48} className="h-12 w-12 rounded-[11px]" loading="lazy" />
+              <img src="/kobia-logo.svg" alt="" width={30} height={30} className="h-[30px] w-[30px] rounded-[7px]" loading="lazy" />
               <span className="leading-tight">
-                <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7a6a1f]">{t('footer.kobiaTop')}</span>
-                <span className="mt-0.5 block text-[15px] font-extrabold leading-tight">{t('footer.kobiaMain')}</span>
+                <span className="block text-[8px] font-extrabold uppercase leading-none tracking-[0.12em] text-[#7a6a1f]">{t('footer.kobiaTop')}</span>
+                <span className="mt-1 block text-[11px] font-extrabold leading-none">{t('footer.kobiaMain')}</span>
               </span>
             </a>
             <a
@@ -200,34 +200,34 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               title={t('footer.nvidia')}
-              className="rounded-xl shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+              className="rounded-lg shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
             >
               <img
                 src="/nvidia-inception.png"
-                width={118}
-                height={64}
+                width={74}
+                height={40}
                 alt={t('footer.nvidia')}
                 loading="lazy"
                 decoding="async"
-                className="block h-16 w-[118px] rounded-xl"
+                className="block h-10 w-[74px] rounded-lg"
               />
             </a>
-            <div ref={milliNet} className="overflow-hidden rounded-xl shadow-md" />
+            <div ref={milliNet} className="overflow-hidden rounded-lg shadow-md" />
             {/* airdrop.az listing badge, as airdrop.az gives it (no nofollow, so the listing counts). */}
             <a
               href="https://airdrop.az/perks/startap-1a0c08925757f8be4a16c1d380f6fefecfecdf9b5ac432c230f4088832ad54ef"
               target="_blank"
               rel="noopener"
-              className="rounded-xl shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+              className="rounded-lg shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
             >
               <img
                 src="https://airdrop.az/badges/airdrop-light-small.png"
-                width={236}
-                height={64}
+                width={148}
+                height={40}
                 alt="Featured on airdrop.az"
                 loading="lazy"
                 decoding="async"
-                className="block h-16 w-[236px] rounded-xl"
+                className="block h-10 w-[148px] rounded-lg"
               />
             </a>
           </div>
