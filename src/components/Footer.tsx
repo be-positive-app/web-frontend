@@ -213,7 +213,7 @@ export function Footer() {
               />
             </a>
             <a
-              href="https://www.f6s.com/"
+              href="https://www.f6s.com/software/be-positive-life-planner"
               target="_blank"
               rel="noopener noreferrer"
               title="F6S"
