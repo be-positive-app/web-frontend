@@ -23,8 +23,6 @@ export const en = {
   'footer.kobiaTop': 'KOBİA · 2026',
   'footer.kobiaMain': 'Startup certificate',
   'footer.nvidia': 'Member of the NVIDIA Inception program',
-  'footer.nvidiaTop': 'NVIDIA Inception',
-  'footer.nvidiaMain': 'Program member',
 
   'pricing.monthly': 'Monthly',
   'pricing.yearly': 'Yearly',

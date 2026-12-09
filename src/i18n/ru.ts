@@ -24,8 +24,6 @@ export const ru: Dict = {
   'footer.kobiaTop': 'KOBİA · 2026',
   'footer.kobiaMain': 'Сертификат стартапа',
   'footer.nvidia': 'Участник программы NVIDIA Inception',
-  'footer.nvidiaTop': 'NVIDIA Inception',
-  'footer.nvidiaMain': 'Участник программы',
 
   'pricing.monthly': 'Помесячно',
   'pricing.yearly': 'За год',
