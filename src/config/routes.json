@@ -171,6 +171,18 @@
       "noindex": true
     },
     {
+      "path": "/g",
+      "title": "A gift for you: Be Positive Premium, free",
+      "description": "Someone sent you free days of Be Positive Premium. Open the link to take the gift.",
+      "noindex": true
+    },
+    {
+      "path": "/partner",
+      "title": "Partner results",
+      "description": "Clicks, sign-ups and Premium from your Be Positive link.",
+      "noindex": true
+    },
+    {
       "path": "/404",
       "output": "404.html",
       "title": "Page Not Found",

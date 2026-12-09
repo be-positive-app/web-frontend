@@ -7,6 +7,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/g/:code",
+      "destination": "/g"
+    },
+    {
+      "source": "/partner/:token",
+      "destination": "/partner"
+    },
+    {
+      "source": "/delete-account/verify/:token",
+      "destination": "/delete-account/verify"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
