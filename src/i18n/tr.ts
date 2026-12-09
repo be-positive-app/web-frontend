@@ -21,7 +21,7 @@ export const tr: Dict = {
   'footer.voen': 'Vergi no (VÖEN): {id}',
   'footer.kobia': 'KOBİA Startup sertifikası sahibi',
   'footer.kobiaTop': 'KOBİA · 2026',
-  'footer.kobiaMain': 'Startup sertifikası',
+  'footer.kobiaMain': 'Startup certificate',
   'footer.nvidia': 'NVIDIA Inception programı üyesi',
   'pricing.monthly': 'Aylık',
   'pricing.yearly': 'Yıllık',
