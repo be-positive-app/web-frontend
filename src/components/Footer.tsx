@@ -195,6 +195,17 @@ export function Footer() {
                 <span className="mt-0.5 block text-[15px] font-extrabold leading-tight">{t('footer.kobiaMain')}</span>
               </span>
             </a>
+            {/* Text only: NVIDIA's own member badge comes from the Inception portal. */}
+            <a
+              href="https://www.nvidia.com/en-us/startups/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('footer.nvidia')}
+              className="flex h-16 flex-col justify-center rounded-xl bg-white px-4 text-[#0f1a4d] shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+            >
+              <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#3f6b00]">{t('footer.nvidiaTop')}</span>
+              <span className="mt-0.5 block text-[15px] font-extrabold leading-tight">{t('footer.nvidiaMain')}</span>
+            </a>
             <div ref={milliNet} className="overflow-hidden rounded-xl shadow-md" />
             {/* airdrop.az listing badge, as airdrop.az gives it (no nofollow, so the listing counts). */}
             <a

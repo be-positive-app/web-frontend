@@ -23,6 +23,9 @@ export const az: Dict = {
   'footer.kobia': 'KOBİA Startup şəhadətnaməsi sahibi',
   'footer.kobiaTop': 'KOBİA · 2026',
   'footer.kobiaMain': 'Startup şəhadətnaməsi',
+  'footer.nvidia': 'NVIDIA Inception proqramının üzvü',
+  'footer.nvidiaTop': 'NVIDIA Inception',
+  'footer.nvidiaMain': 'Proqram üzvü',
 
   'pricing.monthly': 'Aylıq',
   'pricing.yearly': 'İllik',
