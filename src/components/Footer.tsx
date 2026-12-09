@@ -222,12 +222,12 @@ export function Footer() {
             >
               <img
                 src="https://airdrop.az/badges/airdrop-light-small.png"
-                width={192}
-                height={52}
+                width={236}
+                height={64}
                 alt="Featured on airdrop.az"
                 loading="lazy"
                 decoding="async"
-                className="block h-[52px] w-[192px] rounded-xl"
+                className="block h-16 w-[236px] rounded-xl"
               />
             </a>
           </div>
