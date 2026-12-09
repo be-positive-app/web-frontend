@@ -212,6 +212,24 @@ export function Footer() {
                 className="block h-10 w-[74px] rounded-lg"
               />
             </a>
+            <a
+              href="https://www.f6s.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="F6S"
+              className="flex h-10 items-center rounded-lg bg-white px-2.5 shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+            >
+              <img src="/f6s-badge.png" width={60} height={30} alt="F6S" loading="lazy" decoding="async" className="block h-[30px] w-[60px]" />
+            </a>
+            <a
+              href="https://www.cloudflare.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Protected by Cloudflare"
+              className="rounded-lg shadow-md transition hover:shadow-lg focus-ring focus-visible:ring-offset-[#4660f2]"
+            >
+              <img src="/cloudflare-badge.png" width={115} height={40} alt="Protected by Cloudflare" loading="lazy" decoding="async" className="block h-10 w-[115px] rounded-lg" />
+            </a>
             <div ref={milliNet} className="overflow-hidden rounded-lg shadow-md" />
             {/* airdrop.az listing badge, as airdrop.az gives it (no nofollow, so the listing counts). */}
             <a
