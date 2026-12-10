@@ -60,6 +60,7 @@ export const SITE_META = {
   supportEmail: 'info@bepositive.cc',
   /** Social profiles: footer icons and the Organization's sameAs. */
   instagramUrl: 'https://www.instagram.com/bepositiveapp',
+  facebookUrl: 'https://www.facebook.com/bepositiveapp',
   linkedinUrl: 'https://www.linkedin.com/company/be-positive-life-planner/',
   /**
    * Where the "how did you find us?" answers are posted. A Formspree form that
